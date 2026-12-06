@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="16" fill="#e8eef8"/>
+  <rect x="24" y="36" width="72" height="18" rx="6" fill="#3f72af"/>
+  <path d="M26 54 H94 L90 96 Q88 102 82 102 H38 Q32 102 30 96 Z" fill="#fdf6ec" stroke="#d4b483" stroke-width="3"/>
+  <ellipse cx="60" cy="76" rx="20" ry="9" fill="#f4dcc0"/>
+  <text x="60" y="80" font-family="Arial" font-size="10" text-anchor="middle" fill="#8a6a3b">CREMA</text>
+</svg>

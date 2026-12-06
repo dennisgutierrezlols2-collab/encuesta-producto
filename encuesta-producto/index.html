@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- MODIFICADO: idioma del documento en español (accesibilidad y lectores de pantalla) -->
+<html lang="es">
+<head>
+  <!-- MODIFICADO: codificación y viewport para que el diseño responsive funcione en celulares -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Encuesta de opinión sobre productos de Luxury Brand">
+  <title>Encuesta de Productos de Lujo | Luxury Brand</title>
+  <!-- NUEVO: ícono de la pestaña con imagen local -->
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="product_survey.css">
+</head>
+<body>
+
+  <!-- NUEVO: <header> semántico con logo local y botón de tema claro/oscuro -->
+  <header class="encabezado">
+    <div class="marca">
+      <img src="img/logo.svg" alt="Logo de Luxury Brand" width="48" height="48">
+      <h1>Luxury Brand · Encuesta de productos</h1>
+    </div>
+    <!-- El texto visible del botón indica la acción; JavaScript lo cambia según el tema -->
+    <button type="button" id="btnTema" class="btn-tema">🌙 Tema oscuro</button>
+  </header>
+
+  <!-- NUEVO: <main> agrupa el contenido principal de la página -->
+  <main class="contenedor">
+
+    <!-- NUEVO: la encuesta es una <section> con un <form> real (antes eran campos sueltos dentro de un div) -->
+    <section class="tarjeta" id="seccionFormulario" aria-labelledby="tituloFormulario">
+      <h2 id="tituloFormulario">Danos tu opinión</h2>
+
+      <!-- NUEVO: aviso de privacidad (los datos no salen del navegador) -->
+      <p class="nota-privacidad">
+        🔒 Tus respuestas se guardan solo en este navegador (almacenamiento local) y no se envían a ningún servidor.
+      </p>
+
+      <!-- novalidate: desactiva los globos del navegador; la validación la hace nuestro JavaScript -->
+      <form id="formEncuesta" novalidate>
+
+        <!-- NUEVO: <fieldset> y <legend> agrupan los datos personales -->
+        <fieldset>
+          <legend>Datos personales</legend>
+
+          <!-- NUEVO: atributos name y autocomplete para que el navegador sugiera datos -->
+          <div class="campo" id="campo-name">
+            <label for="name">Nombre completo</label>
+            <input type="text" id="name" name="nombre" placeholder="Ej.: Ana Pérez" autocomplete="name"
+                   maxlength="60" required aria-describedby="error-name">
+            <!-- Mensaje de error que llena JavaScript -->
+            <small class="error" id="error-name" aria-live="polite"></small>
+          </div>
+
+          <div class="campo" id="campo-age">
+            <label for="age">Edad</label>
+            <!-- inputmode="numeric": en el celular aparece el teclado numérico -->
+            <input type="number" id="age" name="edad" placeholder="Ej.: 25" min="15" max="100" step="1"
+                   inputmode="numeric" autocomplete="off" required aria-describedby="error-age">
+            <small class="error" id="error-age" aria-live="polite"></small>
+          </div>
+
+          <div class="campo" id="campo-email">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="correo" placeholder="Ej.: ana@correo.com" autocomplete="email"
+                   maxlength="80" required aria-describedby="error-email">
+            <small class="error" id="error-email" aria-live="polite"></small>
+          </div>
+
+          <div class="campo" id="campo-job">
+            <label for="job">Ocupación</label>
+            <input type="text" id="job" name="ocupacion" placeholder="Ej.: Contadora" autocomplete="off"
+                   maxlength="50" required aria-describedby="error-job">
+            <small class="error" id="error-job" aria-live="polite"></small>
+          </div>
+
+          <div class="campo" id="campo-designation">
+            <label for="designation">Cargo</label>
+            <input type="text" id="designation" name="cargo" placeholder="Ej.: Jefa de área" autocomplete="organization-title"
+                   maxlength="50" required aria-describedby="error-designation">
+            <small class="error" id="error-designation" aria-live="polite"></small>
+          </div>
+        </fieldset>
+
+        <!-- NUEVO: segundo grupo para la opinión del producto -->
+        <fieldset>
+          <legend>Tu opinión</legend>
+
+          <div class="campo" id="campo-productType">
+            <label for="productType">Tipo de producto</label>
+            <!-- NUEVO: opción vacía al inicio para obligar a elegir -->
+            <select id="productType" name="producto" required aria-describedby="error-productType">
+              <option value="">-- Selecciona un producto --</option>
+              <option value="perfume">Perfume</option>
+              <option value="cream">Crema</option>
+              <option value="oils">Aceites</option>
+            </select>
+            <small class="error" id="error-productType" aria-live="polite"></small>
+          </div>
+
+          <!-- NUEVO: vista previa del producto con imágenes locales (carpeta img/) -->
+          <figure class="vista-producto" id="vistaProducto" hidden>
+            <img id="imgProducto" src="img/perfume.svg" alt="" width="120" height="120">
+            <figcaption id="textoProducto"></figcaption>
+          </figure>
+
+          <div class="campo" id="campo-feedbackText">
+            <label for="feedbackText">Comentario</label>
+            <textarea id="feedbackText" name="comentario" rows="5" placeholder="Escribe tu opinión (mínimo 10 caracteres)"
+                      maxlength="300" required aria-describedby="contador error-feedbackText"></textarea>
+            <!-- NUEVO: contador de caracteres -->
+            <small class="contador" id="contador">0 / 300</small>
+            <small class="error" id="error-feedbackText" aria-live="polite"></small>
+          </div>
+        </fieldset>
+
+        <!-- MODIFICADO: botón dentro de un formulario real; su clic lo maneja addEventListener -->
+        <button type="button" id="submitBtn" class="btn-principal">Revisar respuestas</button>
+        <p class="ayuda-teclado">También puedes presionar <kbd>Enter</kbd> en cualquier campo para revisar.</p>
+      </form>
+    </section>
+
+    <!-- NUEVO: resumen previo al envío (el usuario confirma o vuelve a editar) -->
+    <section class="tarjeta" id="resumen" hidden aria-labelledby="tituloResumen">
+      <!-- tabindex="-1" permite llevar el foco al título desde JavaScript -->
+      <h2 id="tituloResumen" tabindex="-1">Revisa tus respuestas antes de enviar</h2>
+
+      <!-- MODIFICADO: lo que antes era el div #userInfo ahora es una lista de definiciones -->
+      <dl class="lista-datos" id="userInfo">
+        <dt>Nombre</dt>      <dd id="userName"></dd>
+        <dt>Edad</dt>        <dd id="userAge"></dd>
+        <dt>Correo</dt>      <dd id="userEmail"></dd>
+        <dt>Ocupación</dt>   <dd id="userJob"></dd>
+        <dt>Cargo</dt>       <dd id="userDesignation"></dd>
+        <dt>Producto</dt>    <dd id="userProductChoice"></dd>
+        <dt>Comentario</dt>  <dd id="userFeedback"></dd>
+      </dl>
+
+      <div class="acciones">
+        <button type="button" id="btnEditar" class="btn-secundario">✏️ Editar</button>
+        <button type="button" id="btnConfirmar" class="btn-principal">✅ Confirmar y enviar</button>
+      </div>
+    </section>
+
+    <!-- NUEVO: historial de encuestas guardadas en localStorage -->
+    <section class="tarjeta" aria-labelledby="tituloHistorial">
+      <div class="cabecera-historial">
+        <h2 id="tituloHistorial">Encuestas guardadas <span id="totalEncuestas" class="insignia">0</span></h2>
+        <button type="button" id="btnBorrarHistorial" class="btn-peligro">🗑️ Borrar todo</button>
+      </div>
+
+      <!-- Mensaje de estado (éxito o información) que llena JavaScript -->
+      <p class="aviso" id="aviso" role="status" hidden></p>
+
+      <p id="sinRegistros" class="vacio">Todavía no hay encuestas guardadas. Completa el formulario para agregar la primera.</p>
+      <!-- Aquí JavaScript crea un <article> por cada encuesta -->
+      <div id="listaHistorial" class="historial"></div>
+    </section>
+  </main>
+
+  <!-- NUEVO: <footer> semántico -->
+  <footer class="pie">
+    <p>Diseño Web II · Actividad 2 — Proyecto modernizado a partir de
+      <a href="https://github.com/sehrishjaved19/learn-javascript" target="_blank" rel="noopener">learn-javascript</a>
+    </p>
+  </footer>
+
+  <!-- MODIFICADO: JavaScript en archivo externo, al final del body (el DOM ya existe cuando se ejecuta) -->
+  <script src="product_survey.js"></script>
+</body>
+</html>
